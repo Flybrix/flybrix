@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d='/opt/2amlogic/repo/stable/hooks/dispatch.sh'; if [ -x \"$d\" ]; then exec \"$d\" PreToolUse; else printf \"%s\\n\" 'Repo Skills: the destructive-command guard fails closed — the '\\''stable'\\'' channel is missing from link root /opt/2amlogic (no /opt/2amlogic/repo/stable/hooks/dispatch.sh). Install the host payload on this machine: install.sh --host --root /opt/2amlogic --channel stable' >&2; exit 2; fi"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d='/opt/2amlogic/repo/stable/hooks/dispatch.sh'; if [ -x \"$d\" ]; then exec \"$d\" SessionStart; else printf \"%s\\n\" 'Repo Skills: the session-start handoff hook fails closed — the '\\''stable'\\'' channel is missing from link root /opt/2amlogic (no /opt/2amlogic/repo/stable/hooks/dispatch.sh). Install the host payload on this machine: install.sh --host --root /opt/2amlogic --channel stable' >&2; exit 2; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d='/opt/2amlogic/repo/stable/hooks/dispatch.sh'; if [ -x \"$d\" ]; then exec \"$d\" SessionStart; else printf \"%s\\n\" 'Repo Skills: the session-start handoff hook fails closed — the '\\''stable'\\'' channel is missing from link root /opt/2amlogic (no /opt/2amlogic/repo/stable/hooks/dispatch.sh). Install the host payload on this machine: install.sh --host --root /opt/2amlogic --channel stable' >&2; exit 2; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
