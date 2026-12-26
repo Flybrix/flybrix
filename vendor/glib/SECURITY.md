@@ -24,6 +24,21 @@ The corrected test passes on the original crate while the original
 security regression still crashes; the production backport then passes
 all 226 library tests and all five security regressions. No test is skipped.
 
+## Local fix: finished futures dropped on the wrong thread
+
+`src/main_context_futures.rs` also carries a local fix that is not from
+upstream. A `JoinHandle` keeps its task's `GSource` alive. If the handle was
+dropped on another thread after the main loop stopped, the finished local
+future was dropped there too, and the resulting `ThreadGuard` panic inside a
+C callback aborted the process. A finished local future is now dropped on its
+own thread as soon as it completes. One added regression test covers this,
+for 227 library tests in total.
+
+A local future that has not finished when its main loop stops can still be
+dropped on the wrong thread and abort, as before.
+
+## Checks
+
 ```sh
 cargo test --manifest-path vendor/glib/Cargo.toml --release --locked --lib
 cargo test --manifest-path vendor/glib/Cargo.toml --release --locked --test security_variant_iter
